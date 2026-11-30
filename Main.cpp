@@ -7,6 +7,8 @@
 
 using namespace std;
 
+
+// menyiimpan data barang toko
 struct Barang{
    string kode; 
    string nama;
@@ -14,9 +16,47 @@ struct Barang{
    string kadaluarsa;
    int harga; 
    int stok;
+
+   const int MAX_BARANG = 100; //batas maksimal barang
+   Barang daftarBarang[MAX_BARANG]; //array untuk menyimpan data barang
+   int jumlahBarang = 0; //jumlah barang yang ada di toko
+
+
+   void tambahBarang() {
+    if (jumlah >= MAX) {
+        cout << "Data sudah penuh!\n";
+        return;
+    }
+
+    cout << "\n=== TAMBAH BARANG ===\n";
+
+    cout << "Kode       : ";
+    cin >> data[jumlah].kode;
+
+    cout << "Nama       : ";
+    cin >> data[jumlah].nama;
+
+    cout << "Kategori   : ";
+    cin >> data[jumlah].kategori;
+
+    cout << "Harga      : ";
+    cin >> data[jumlah].harga;
+
+    cout << "Stok       : ";
+    cin >> data[jumlah].stok;
+
+    cout << "Kadaluarsa : ";
+    cin >> data[jumlah].kadaluarsa;
+
+    jumlah++;
+
+    cout << "Barang berhasil ditambahkan!\n";
+}
 };
 
 
+
+//menampilkan pilihan menu
 void tampilMenu() {
     cout << "\n===== MENU MANAJEMEN STOK TOKO =====\n";
     cout << "1. Tambah Barang\n";

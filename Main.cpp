@@ -86,7 +86,6 @@ void tampilkanData() {
 
 // Menampilkan pilihan menu
 void tampilMenu() {
-
     cout << "\n===== MENU MANAJEMEN STOK TOKO =====\n";
     cout << "1. Tambah Barang\n";
     cout << "2. Tampilkan Data\n";
@@ -103,7 +102,6 @@ void tampilMenu() {
 
 // Program utama
 int main() {
-
     int pilihan;
 
     do {
@@ -111,23 +109,18 @@ int main() {
         cin >> pilihan;
 
         switch (pilihan) {
-
             case 1:
                 tambahBarang();
                 break;
-
             case 2:
                 tampilkanData();
                 break;
-
             case 0:
                 cout << "Program selesai.\n";
                 break;
-
             default:
                 cout << "Pilihan tidak valid!\n";
         }
-
     } while (pilihan != 0);
 
     return 0;

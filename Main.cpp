@@ -782,9 +782,8 @@ void laporan() {
         cout << "3. Barang kadaluarsa\n";
         cout << "4. Nilai aset (rekursif)\n";
         cout << "0. Kembali\n";
-
+        
         int pilihan = inputPilihan("Pilihan: ", 4);
-
         if (pilihan == 0) return;
 
         switch (pilihan) {
@@ -810,7 +809,6 @@ void tukar(Barang& a, Barang& b) {
 bool urutKodeNama(const Barang& a, const Barang& b, int kriteria, bool naik) {
     string x = (kriteria == 1) ? hurufKecil(a.kode) : hurufKecil(a.nama);
     string y = (kriteria == 1) ? hurufKecil(b.kode) : hurufKecil(b.nama);
-
     return naik ? (x < y) : (x > y);
 }
 
@@ -829,13 +827,11 @@ void quickSort(Barang data[], int kiri, int kanan, int kriteria, bool naik) {
     int batas = kiri - 1;
 
     for (int j = kiri; j < kanan; j++) {
-
         if (urutKodeNama(data[j], pivot, kriteria, naik)) {
             batas++;
             tukar(data[batas], data[j]);
         }
     }
-
     tukar(data[batas + 1], data[kanan]);
 
     int posisiPivot = batas + 1;
@@ -846,10 +842,8 @@ void quickSort(Barang data[], int kiri, int kanan, int kriteria, bool naik) {
 
 // true jika a harus berada SEBELUM b (kriteria 1 = harga, 2 = stok, 3 = kadaluarsa)
 bool urutAngkaTanggal(const Barang& a, const Barang& b, int kriteria, bool naik) {
-
     if (kriteria == 1) return naik ? (a.harga < b.harga) : (a.harga > b.harga);
     if (kriteria == 2) return naik ? (a.stok < b.stok) : (a.stok > b.stok);
-
     return naik ? (a.kadaluarsa < b.kadaluarsa) : (a.kadaluarsa > b.kadaluarsa);
 }
 
@@ -857,16 +851,12 @@ bool urutAngkaTanggal(const Barang& a, const Barang& b, int kriteria, bool naik)
 void selectionSort(int kriteria, bool naik) {
 
     for (int i = 0; i < jumlahBarang - 1; i++) {
-
         int terpilih = i;
-
         for (int j = i + 1; j < jumlahBarang; j++) {
-
             if (urutAngkaTanggal(daftarBarang[j], daftarBarang[terpilih], kriteria, naik)) {
                 terpilih = j;
             }
         }
-
         if (terpilih != i) {
             tukar(daftarBarang[i], daftarBarang[terpilih]);
         }
@@ -876,16 +866,12 @@ void selectionSort(int kriteria, bool naik) {
 // ----- Binary Search : data HARUS sudah terurut berdasarkan kode (naik) -----
 int binarySearchKode(Barang data[], int jumlah, string kodeCari) {
     kodeCari = hurufKecil(kodeCari);
-
     int kiri = 0, kanan = jumlah - 1;
 
     while (kiri <= kanan) {
-
         int tengah = kiri + (kanan - kiri) / 2;
         string kodeTengah = hurufKecil(data[tengah].kode);
-
         if (kodeTengah == kodeCari) return tengah;
-
         if (kodeTengah < kodeCari) kiri = tengah + 1;
         else kanan = tengah - 1;
     }
@@ -903,18 +889,13 @@ void sequentialSearchTeks(int mode, const string& kataKunci) {
     int ditemukan = 0;
 
     for (int i = 0; i < jumlahBarang; i++) {
-
         const string& teks = (mode == 1) ? daftarBarang[i].nama : daftarBarang[i].kategori;
-
         if (mengandung(teks, kataKunci)) {
-
             if (ditemukan == 0) cetakHeaderTabel();
-
             cetakBaris(daftarBarang[i]);
             ditemukan++;
         }
     }
-
     if (ditemukan == 0) cout << "Tidak ada barang yang cocok.\n";
     else cout << "Ditemukan: " << ditemukan << " barang.\n";
 }
@@ -924,18 +905,13 @@ void sequentialSearchRentang(int mode, double bawah, double atas) {
     int ditemukan = 0;
 
     for (int i = 0; i < jumlahBarang; i++) {
-
         double nilai = (mode == 1) ? daftarBarang[i].harga : daftarBarang[i].stok;
-
         if (nilai >= bawah && nilai <= atas) {
-
             if (ditemukan == 0) cetakHeaderTabel();
-
             cetakBaris(daftarBarang[i]);
             ditemukan++;
         }
     }
-
     if (ditemukan == 0) cout << "Tidak ada barang yang cocok.\n";
     else cout << "Ditemukan: " << ditemukan << " barang.\n";
 }
@@ -946,7 +922,6 @@ void cariBarang() {
         cout << "Data barang kosong!\n";
         return;
     }
-
     cout << "\n=== CARI BARANG ===\n";
     cout << "1. Kode          (Quick Sort lalu Binary Search)\n";
     cout << "2. Nama          (Sequential Search)\n";
@@ -996,7 +971,6 @@ void cariBarang() {
             bawah = atas;
             atas = sementara;
         }
-
         sequentialSearchRentang(1, bawah, atas);
 
     } else {
@@ -1009,7 +983,6 @@ void cariBarang() {
             bawah = atas;
             atas = sementara;
         }
-
         sequentialSearchRentang(2, bawah, atas);
     }
 }
@@ -1041,13 +1014,12 @@ void urutkanBarang() {
     if (arah == 0) return;
 
     bool naik = (arah == 1);
-
+    
     if (pilihan <= 2) {
         quickSort(daftarBarang, 0, jumlahBarang - 1, pilihan, naik);
     } else {
         selectionSort(pilihan - 2, naik); // 3 -> harga, 4 -> stok, 5 -> kadaluarsa
     }
-
     cout << "Data berhasil diurutkan!\n";
     tampilkanData();
 }
@@ -1072,24 +1044,18 @@ void tampilMenu() {
 
 // PROGRAM UTAMA
 int main() {
-
     bacaFile();
-
     int pilihan;
 
     do {
         tampilMenu();
-
         cout << "Pilih menu: ";
-
         if (!(cin >> pilihan)) {
 
             if (cin.eof()) {
                 inputHabis();
             }
-
             cout << "Input harus berupa angka!\n";
-
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
@@ -1100,52 +1066,40 @@ int main() {
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         switch (pilihan) {
-
             case 1:
                 tambahBarang();
                 break;
-
             case 2:
                 tampilkanData();
                 break;
-
             case 3:
                 ubahData();
                 break;
-
             case 4:
                 hapusData();
                 break;
-
             case 5:
                 transaksi();
                 break;
-
             case 6:
                 restok();
                 break;
-
             case 7:
                 laporan();
                 break;
-
             case 8:
                 cariBarang();
                 break;
-
             case 9:
                 urutkanBarang();
                 break;
-
             case 0:
                 simpanFile();
                 cout << "Program selesai!\n";
                 break;
-
             default:
                 cout << "Pilihan tidak valid!\n";
         }
-
     } while (pilihan != 0);
 
     return 0;
